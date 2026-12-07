@@ -60,6 +60,8 @@ for available operators.
 Any error (e.g., a failed expression) is logged to stderr while the rest of the
 output JSON is still written out.
 
+Lines longer than 64 KiB are skipped with a warning logged to stderr.
+
 If regexp can match multiple times per line, all matches are combined together
 into the same one JSON output per line.
 

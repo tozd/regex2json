@@ -17,4 +17,5 @@ var (
 	ErrEmptyOperator        = errors.New("empty operator")
 	ErrInvalidOperator      = errors.New("invalid operator")
 	ErrCompilingOperator    = errors.New("compiling operator")
+	ErrLineTooLong          = errors.New("line too long")
 )

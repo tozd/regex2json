@@ -10,10 +10,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `--version` argument which shows the version, build timestamp and git revision of the program.
+- `ErrLineTooLong` error which `Transform` returns for a line longer than 64 KiB when no logger is provided.
 
 ### Changed
 
 - Go 1.27 or newer is required.
+
+### Fixed
+
+- Lines longer than 64 KiB are skipped with a warning and processing continues with the following lines,
+  instead of the rest of the input being silently ignored.
+- An error reading the input is returned instead of being silently ignored.
 
 ## [0.14.0] - 2026-10-25
 
