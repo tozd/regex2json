@@ -29,7 +29,7 @@ const (
 var tz = timezone.New() //nolint:gochecknoglobals
 
 func toStringOrSkip(in any) (string, bool, error) {
-	s, ok := (in).(string)
+	s, ok := in.(string)
 	if !ok {
 		if in == nil || in == optional {
 			return "", true, nil
@@ -388,7 +388,7 @@ func JSONOperator(args ...string) (Op, error) {
 		if skip {
 			return in, nil
 		}
-		var obj map[string]interface{}
+		var obj map[string]any
 		err = json.Unmarshal([]byte(s), &obj)
 		if err != nil {
 			return nil, fmt.Errorf(`%w: unable to parse "%s" into JSON: %w`, ErrInvalidValue, s, err)

@@ -24,19 +24,19 @@ func TestTransform(t *testing.T) {
 			t.Parallel()
 
 			// We have to use some prefix so that no line is an empty line.
-			re := "test"
-			value := "test"
-			for _, exp := range tt.Exps {
-				re += ":"
-				value += ":"
-				re += "(?P<" + exp.Expression + ">.*)"
-				value += exp.Value
-			}
-			value += "\n"
-			r, err := regexp.Compile(re)
-			require.NoError(t, err)
+			re := strings.Builder{}
+			re.WriteString("test")
 			in := bytes.Buffer{}
-			_, err = in.WriteString(value)
+			in.WriteString("test")
+			for _, exp := range tt.Exps {
+				re.WriteString(":(?P<")
+				re.WriteString(exp.Expression)
+				re.WriteString(">.*)")
+				in.WriteString(":")
+				in.WriteString(exp.Value)
+			}
+			in.WriteString("\n")
+			r, err := regexp.Compile(re.String())
 			require.NoError(t, err)
 			out := bytes.Buffer{}
 			outerr := bytes.Buffer{}
@@ -49,7 +49,7 @@ func TestTransform(t *testing.T) {
 			} else {
 				assert.Equal(t, tt.Expected+"\n", out.String())
 			}
-			assert.Equal(t, "", outerr.String())
+			assert.Empty(t, outerr.String())
 			lString := l.String()
 			if lString != "" {
 				for i, logLine := range strings.Split(strings.TrimRight(lString, "\n"), "\n") {
@@ -79,9 +79,9 @@ func TestUnmatchedTransform(t *testing.T) {
 	warnLogger := log.New(&l, "warning: ", 0)
 	err = regex2json.Transform(r, &in, &out, &outerr, warnLogger)
 	require.NoError(t, err, "% -+#.1v", err)
-	assert.Equal(t, "", out.String())
+	assert.Empty(t, out.String())
 	assert.Equal(t, "foobar\n", outerr.String())
-	assert.Equal(t, "", l.String())
+	assert.Empty(t, l.String())
 }
 
 func TestOptionalJSON(t *testing.T) {
@@ -114,8 +114,8 @@ func TestOptionalJSON(t *testing.T) {
 			} else {
 				assert.Equal(t, tt.Expected+"\n", out.String())
 			}
-			assert.Equal(t, "", outerr.String())
-			assert.Equal(t, "", l.String())
+			assert.Empty(t, outerr.String())
+			assert.Empty(t, l.String())
 		})
 	}
 }
@@ -135,6 +135,6 @@ func TestLayoutWithoutYear(t *testing.T) {
 	require.NoError(t, err, "% -+#.1v", err)
 	expected := fmt.Sprintf("%04d-01-02T15:04:05.000Z", time.Now().UTC().Year())
 	assert.Equal(t, `{"time":"`+expected+`"}`+"\n", out.String())
-	assert.Equal(t, "", outerr.String())
-	assert.Equal(t, "", l.String())
+	assert.Empty(t, outerr.String())
+	assert.Empty(t, l.String())
 }
