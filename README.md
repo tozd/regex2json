@@ -69,6 +69,12 @@ Usage:
 regex2json <regexp>
 ```
 
+To show the version, build timestamp and git revision of the program:
+
+```sh
+regex2json --version
+```
+
 Example:
 
 ```sh
@@ -105,7 +111,7 @@ on using regex2json as a Go package.
 
 ## Contributing
 
-Feel free to make a merge-request add more time layouts and/or operators.
+Feel free to make a merge request to add more time layouts and/or operators.
 
 ## Which regular expression syntax is supported?
 

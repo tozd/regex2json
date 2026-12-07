@@ -1,4 +1,4 @@
-# This Dockerfile requires DOCKER_BUILDKIT=1 to be build.
+# This Dockerfile requires DOCKER_BUILDKIT=1 to be built.
 # We do not use syntax header so that we do not have to wait
 # for the Dockerfile frontend image to be pulled.
 FROM golang:1.27-alpine3.24 AS build
@@ -7,8 +7,12 @@ RUN apk --update add make bash git gcc musl-dev tzdata && \
   adduser -D -H -g "" -s /sbin/nologin -u 1000 user
 COPY . /go/src/regex2json
 WORKDIR /go/src/regex2json
+# We want Docker image for build timestamp and version labels to match the ones
+# in the binary so we compute them once outside and pass them in.
+ARG BUILD_TIMESTAMP
+ARG VERSION
 RUN \
-  make build-static && \
+  VERSION=$VERSION BUILD_TIMESTAMP=$BUILD_TIMESTAMP make build-static && \
   mv regex2json /go/bin/regex2json
 
 FROM alpine:3.24 AS debug

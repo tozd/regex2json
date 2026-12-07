@@ -22,7 +22,7 @@ type Op = func(in any) (any, error)
 type optionalType int
 
 const (
-	// Singleton for optional value. Optional value gets discarded eventually.
+	// Singleton for optional value. Optional value is discarded eventually.
 	optional optionalType = iota
 )
 

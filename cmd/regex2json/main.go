@@ -17,6 +17,10 @@
 //
 //	regex2json <regexp>
 //
+// To show the version, build timestamp and git revision of the program:
+//
+//	regex2json --version
+//
 // Example:
 //
 //	$ while true; do LC_ALL=C date; sleep 1; done | regex2json "(?P<date___time__UnixDate__RFC3339>.+)"
@@ -32,6 +36,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"regexp"
@@ -45,6 +50,15 @@ const (
 	// 2 is used when Golang runtime fails due to an unrecovered panic or an unexpected runtime condition.
 )
 
+// These variables are set at build time through linker flags.
+//
+//nolint:gochecknoglobals
+var (
+	version        = ""
+	buildTimestamp = ""
+	revision       = ""
+)
+
 func main() {
 	errorLogger := log.New(os.Stderr, "error: ", 0)
 	warnLogger := log.New(os.Stderr, "warning: ", 0)
@@ -52,6 +66,15 @@ func main() {
 	if len(os.Args) != 2 { //nolint:mnd
 		errorLogger.Printf("invalid number of arguments, got %d, expected 1", len(os.Args)-1)
 		os.Exit(exitFailure)
+	}
+
+	if os.Args[1] == "--version" {
+		_, err := fmt.Fprintf(os.Stdout, "version %s (built on %s, git revision %s)\n", version, buildTimestamp, revision)
+		if err != nil {
+			errorLogger.Printf("failed to write version: %s", err)
+			os.Exit(exitFailure)
+		}
+		os.Exit(exitSuccess)
 	}
 
 	r, err := regexp.Compile(os.Args[1])

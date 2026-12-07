@@ -1,12 +1,24 @@
 SHELL = /usr/bin/env bash -o pipefail
 
+# We use ifeq instead of ?= so that we set variables
+# also when they are defined, but empty.
+ifeq ($(VERSION),)
+ VERSION = `git describe --tags --always --dirty=+`
+endif
+ifeq ($(BUILD_TIMESTAMP),)
+ BUILD_TIMESTAMP = `date -u +%FT%TZ`
+endif
+ifeq ($(REVISION),)
+ REVISION = `git rev-parse HEAD`
+endif
+
 .PHONY: build build-static test test-ci lint lint-ci fmt fmt-ci upgrade clean release lint-docs lint-docs-ci audit encrypt decrypt sops
 
 build:
-	go build -trimpath -ldflags "-s -w" -o regex2json gitlab.com/tozd/regex2json/cmd/regex2json
+	go build -trimpath -ldflags "-s -w -X main.version=${VERSION} -X main.buildTimestamp=${BUILD_TIMESTAMP} -X main.revision=${REVISION}" -o regex2json gitlab.com/tozd/regex2json/cmd/regex2json
 
 build-static:
-	go build -trimpath -ldflags "-s -w -linkmode external -extldflags '-static'" -o regex2json gitlab.com/tozd/regex2json/cmd/regex2json
+	go build -trimpath -ldflags "-s -w -linkmode external -extldflags '-static' -X main.version=${VERSION} -X main.buildTimestamp=${BUILD_TIMESTAMP} -X main.revision=${REVISION}" -o regex2json gitlab.com/tozd/regex2json/cmd/regex2json
 
 test:
 	gotestsum --format pkgname --packages ./... -- -race -timeout 10m -cover -covermode atomic

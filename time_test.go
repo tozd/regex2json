@@ -1,10 +1,12 @@
-package regex2json
+package regex2json_test
 
 import (
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
+
+	"gitlab.com/tozd/regex2json"
 )
 
 var testLayouts = map[string]string{ //nolint:gochecknoglobals
@@ -38,7 +40,7 @@ func TestLayoutsWithoutYear(t *testing.T) {
 		"StampMilli": true,
 		"StampNano":  true,
 		"TimeOnly":   true,
-	}, layoutsWithoutYear(testLayouts))
+	}, regex2json.TestingLayoutsWithoutYear(testLayouts))
 }
 
 func TestLayoutsWithoutMonth(t *testing.T) {
@@ -47,7 +49,7 @@ func TestLayoutsWithoutMonth(t *testing.T) {
 	assert.Equal(t, map[string]bool{
 		"Kitchen":  true,
 		"TimeOnly": true,
-	}, layoutsWithoutMonth(testLayouts))
+	}, regex2json.TestingLayoutsWithoutMonth(testLayouts))
 }
 
 func TestLayoutsWithoutDay(t *testing.T) {
@@ -56,5 +58,5 @@ func TestLayoutsWithoutDay(t *testing.T) {
 	assert.Equal(t, map[string]bool{
 		"Kitchen":  true,
 		"TimeOnly": true,
-	}, layoutsWithoutDay(testLayouts))
+	}, regex2json.TestingLayoutsWithoutDay(testLayouts))
 }

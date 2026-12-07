@@ -20,6 +20,8 @@ variables:
   # Disable umask 0000. See: https://gitlab.com/gitlab-org/gitlab-runner/-/issues/1736
   FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: 1
   PACKAGE_REGISTRY_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic"
+  FF_SCRIPT_SECTIONS: 1
+  FF_TIMESTAMPS: 1
 
 test:
   stage: test
@@ -147,6 +149,8 @@ docker:
       --target production
       --tag "$DOCKER_PIPELINE_IMAGE_NAME"
       --tag "$CI_REGISTRY_IMAGE/commit:$CI_COMMIT_SHA"
+      --build-arg BUILD_TIMESTAMP
+      --build-arg VERSION
       --label "org.opencontainers.image.version=$VERSION"
       --label "org.opencontainers.image.created=$BUILD_TIMESTAMP"
       --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
@@ -156,6 +160,8 @@ docker:
       --target debug
       --tag "$DOCKER_PIPELINE_IMAGE_NAME-debug"
       --tag "$CI_REGISTRY_IMAGE/commit:$CI_COMMIT_SHA-debug"
+      --build-arg BUILD_TIMESTAMP
+      --build-arg VERSION
       --label "org.opencontainers.image.version=$VERSION"
       --label "org.opencontainers.image.created=$BUILD_TIMESTAMP"
       --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"

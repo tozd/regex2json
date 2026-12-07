@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `--version` argument which shows the version, build timestamp and git revision of the program.
+
 ### Changed
 
 - Go 1.27 or newer is required.
